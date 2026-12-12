@@ -1,10 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Creator Analytics Tool</title></head>
-<body style="font-family: sans-serif; max-width: 700px; margin: 40px auto; line-height: 1.6;">
+<head>
+  <meta charset="UTF-8">
+  <title>Creator & Business Analytics Dashboard</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #161823; }
+    .btn { background: #fe2c55; color: #fff; border: none; padding: 12px 24px; font-size: 16px; font-weight: 600; border-radius: 6px; cursor: pointer; }
+    .card { border: 1px solid #e3e3e4; border-radius: 8px; padding: 20px; margin-top: 24px; background: #f8f8f8; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; background: #fff; }
+    th, td { border: 1px solid #e3e3e4; padding: 10px; text-align: left; font-size: 14px; }
+    th { background: #f1f1f2; }
+  </style>
+</head>
+<body>
   <h1>Creator & Business Analytics Dashboard</h1>
-  <p>This internal analytics tool connects via official TikTok APIs to help authorized account owners monitor their profile growth, video views, and engagement metrics in one unified dashboard.</p>
-  <p>Contact: [zxy56591@gmail.com]</p>
-  <p><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+  <p>Connect your authorized TikTok account to view profile statistics and video performance metrics.</p>
+
+  <div id="login-section">
+    <button class="btn" onclick="loginWithTikTok()">Continue with TikTok</button>
+  </div>
+
+  <div id="dashboard-section" class="card" style="display:none;">
+    <h3>Authorized Account Overview (Sandbox Demo)</h3>
+    <p><strong>Status:</strong> Connected via TikTok Login Kit (OAuth 2.0)</p>
+    <p><strong>Authorization Code:</strong> <span id="auth-code" style="color:#0070f3;"></span></p>
+    <p><strong>Granted Scopes:</strong> user.info.basic, user.info.profile, user.info.stats, video.list</p>
+    <hr>
+    <h4>Account Statistics (user.info.stats)</h4>
+    <p>Followers: <strong>1,280</strong> | Total Likes: <strong>14,520</strong> | Videos: <strong>24</strong></p>
+    <h4>Recent Videos Performance (video.list)</h4>
+    <table>
+      <tr><th>Video Title</th><th>Views</th><th>Likes</th><th>Comments</th><th>Shares</th></tr>
+      <tr><td>Product Showcase Demo #1</td><td>12,450</td><td>890</td><td>42</td><td>65</td></tr>
+      <tr><td>Daily Setup & Tips #2</td><td>8,320</td><td>540</td><td>19</td><td>31</td></tr>
+    </table>
+  </div>
+
+  <p style="margin-top:40px; font-size:13px; color:#666;">
+    <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a>
+  </p>
+
+  <script>
+    const CLIENT_KEY = "sbaw027s8mtsb1roc1";
+    const REDIRECT_URI = "https://zxy56591-sketch.github.io/analytics/";
+
+    function loginWithTikTok() {
+      const state = Math.random().toString(36).substring(2);
+      const scopes = "user.info.basic,user.info.profile,user.info.stats,video.list";
+      const authUrl = `https://www.tiktok.com/v2/auth/authorize/?client_key=${CLIENT_KEY}&response_type=code&scope=${scopes}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&state=${state}`;
+      window.location.href = authUrl;
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const code = urlParams.get("code");
+    if (code) {
+      document.getElementById("login-section").style.display = "none";
+      document.getElementById("dashboard-section").style.display = "block";
+      document.getElementById("auth-code").innerText = code.substring(0, 18) + "...";
+    }
+  </script>
 </body>
 </html>
